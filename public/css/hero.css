@@ -1,0 +1,93 @@
+/* ── HERO — Vollbild, Logo dominant ─────────────────────────── */
+.hero {
+  position: relative;
+  width: 100%; height: 100svh; min-height: 640px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+  background: #1a0814;
+}
+
+/* Scroll-Overlay — dunkelt beim Scrollen ab */
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: #07030a;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  will-change: opacity;
+}
+
+/* Radialer Wine-Glow hinter dem Logo — statisch, kein Breathe */
+.hero-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(860px, 100vw); height: min(860px, 100vw);
+  border-radius: 50%;
+  background: radial-gradient(ellipse,
+    rgba(92,17,56,.65)  0%,
+    rgba(65,13,41,.38) 38%,
+    transparent        72%);
+  pointer-events: none;
+}
+
+/* Goldene horizontale Linien oben/unten */
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,168,76,.5), transparent);
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right, transparent, rgba(201,168,76,.2), transparent);
+}
+
+/* ── Logo Stage ─────────────────────────────────────────────── */
+.hero-logo-stage {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.hero-logo {
+  height: clamp(320px, 64svh, 720px);
+  width: auto; object-fit: contain;
+  filter:
+    url(#hair)
+    drop-shadow(0 0 40px rgba(201,168,76,.28))
+    drop-shadow(0 0 120px rgba(65,13,41,.9));
+  will-change: filter;
+  transform: translateZ(0);
+}
+
+/* ── Location tag ───────────────────────────────────────────── */
+.hero-location {
+  position: relative; z-index: 2;
+  margin-top: clamp(.5rem, 1.5svh, 1.5rem);
+  display: flex; align-items: center; gap: .8rem;
+  font-size: .6rem; font-weight: 500; letter-spacing: .36em; text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-location::before, .hero-location::after {
+  content: ''; width: 24px; height: 1px; background: var(--muted2);
+}
+
+/* ── Scroll cue ─────────────────────────────────────────────── */
+.hero-scroll {
+  position: absolute; bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: .5rem;
+  font-size: .55rem; letter-spacing: .28em; text-transform: uppercase; color: var(--muted2);
+  animation: scroll-cue 2.8s ease-in-out infinite; z-index: 2; cursor: pointer;
+}
+.hero-scroll svg {
+  width: 20px; height: 20px; stroke: var(--gold); stroke-width: 1.2; fill: none;
+}
+@keyframes scroll-cue {
+  0%,100% { transform: translateX(-50%) translateY(0);   opacity: .4; }
+  50%     { transform: translateX(-50%) translateY(9px); opacity:  1; }
+}
+
+@media (max-width: 480px) {
+  .hero-logo { height: clamp(240px, 58svh, 420px); }
+}

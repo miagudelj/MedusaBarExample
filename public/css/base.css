@@ -1,0 +1,85 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: var(--ff-b);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-x: hidden;
+}
+
+img { display: block; max-width: 100%; }
+a   { text-decoration: none; color: inherit; }
+
+::-webkit-scrollbar              { width: 3px; }
+::-webkit-scrollbar-track        { background: var(--bg); }
+::-webkit-scrollbar-thumb        { background: var(--wine-mid); border-radius: 2px; }
+
+/* ── Shared layout ────────────────────────────── */
+.s   { position: relative; padding: clamp(5rem,8vw,10rem) clamp(1.5rem,4vw,3rem); }
+.w   { max-width: 1240px; margin: 0 auto; }
+.wsm { max-width: 720px;  margin: 0 auto; }
+.tc  { text-align: center; }
+
+/* ── Typography helpers ───────────────────────── */
+.eyebrow {
+  display: inline-block;
+  font-size: .58rem; font-weight: 500;
+  letter-spacing: .34em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .6rem;
+}
+.h2 {
+  font-family: var(--ff-h);
+  font-size: clamp(2.2rem, 4.5vw, 4rem);
+  font-weight: 300; line-height: 1.05;
+  color: #fff; margin-bottom: .8rem;
+}
+.h2 em { font-style: italic; color: var(--gold-light); }
+.lead  { font-size: .96rem; color: var(--muted); line-height: 1.95; max-width: 520px; }
+
+/* ── Gold rule ────────────────────────────────── */
+.rule   { width: 36px; height: 1px; background: linear-gradient(to right, var(--gold), var(--gold-light)); margin: .9rem 0; }
+.rule-c { margin: .9rem auto; }
+
+/* ── Separator ────────────────────────────────── */
+.sep { height: 1px; background: linear-gradient(to right, transparent, var(--line2), transparent); }
+
+/* ── Buttons ──────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .82rem 2.2rem; border-radius: 2px; border: 1px solid transparent;
+  font-family: var(--ff-b); font-size: .62rem; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase; cursor: pointer;
+  transition: all .22s ease; white-space: nowrap;
+}
+.btn-gold {
+  background: var(--gold); color: var(--bg); border-color: var(--gold);
+}
+.btn-gold:hover { background: transparent; color: var(--gold); }
+
+.btn-outline {
+  background: transparent; color: var(--gold-light); border-color: rgba(201,168,76,.3);
+}
+.btn-outline:hover { background: rgba(201,168,76,.07); border-color: var(--gold-light); }
+
+.btn-full { width: 100%; justify-content: center; margin-top: .5rem; }
+
+/* ── Scroll reveal ────────────────────────────── */
+.rv { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.rv.in { opacity: 1; transform: none; }
+.d1 { transition-delay: .1s; }
+.d2 { transition-delay: .22s; }
+.d3 { transition-delay: .36s; }
+.d4 { transition-delay: .52s; }
+
+/* ── Chips ────────────────────────────────────── */
+.chips { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.8rem; }
+.chip {
+  display: inline-block; padding: .28rem .85rem; border-radius: 100px;
+  font-size: .58rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase;
+  border: 1px solid rgba(201,168,76,.18); color: var(--gold-light);
+  background: rgba(201,168,76,.07);
+}

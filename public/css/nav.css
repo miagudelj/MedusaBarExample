@@ -1,0 +1,63 @@
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+  height: 68px; padding: 0 3vw;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .5s, border-color .5s;
+}
+.nav.solid {
+  background: rgba(7,3,10,.97);
+  border-bottom: 1px solid var(--line2);
+  backdrop-filter: blur(18px);
+}
+
+/* Logo in Nav */
+.nav-logo-wrap { display: flex; align-items: center; height: 44px; }
+.nav-logo {
+  height: 44px; width: auto; object-fit: contain;
+  filter: url(#hair-sm) drop-shadow(0 0 8px rgba(201,168,76,.22));
+  transition: filter .3s;
+}
+.nav-logo:hover { filter: url(#hair-sm) drop-shadow(0 0 20px rgba(201,168,76,.55)); }
+.nav-logo-fb {
+  display: none;
+  font-family: var(--ff-h); font-size: 1.6rem; font-style: italic;
+  font-weight: 300; color: var(--gold);
+}
+
+/* Menu links */
+.nav-menu { display: flex; gap: .1rem; list-style: none; align-items: center; }
+.nav-menu a {
+  display: block; padding: .4rem .8rem;
+  font-size: .63rem; font-weight: 500; letter-spacing: .15em; text-transform: uppercase;
+  color: var(--muted); border-radius: 2px;
+  transition: color .2s, background .2s;
+}
+.nav-menu a:hover, .nav-menu a.on { color: var(--gold-light); background: rgba(201,168,76,.07); }
+.nav-menu .cta a {
+  background: var(--wine); color: var(--gold);
+  padding: .38rem 1.1rem; border: 1px solid rgba(201,168,76,.3);
+}
+.nav-menu .cta a:hover { background: var(--gold); color: var(--bg); }
+
+/* Burger */
+.burger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 6px;
+}
+.burger span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--gold); transition: transform .3s, opacity .3s;
+}
+
+@media (max-width: 840px) {
+  .burger { display: flex; }
+  .nav-menu {
+    position: fixed; inset: 0 0 0 auto; width: min(300px, 80vw);
+    background: rgba(7,3,10,.98); backdrop-filter: blur(24px);
+    border-left: 1px solid var(--line2);
+    flex-direction: column; justify-content: center; padding: 2rem; gap: .5rem;
+    transform: translateX(110%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+  }
+  .nav-menu.open { transform: translateX(0); }
+  .nav-menu a { font-size: .95rem; padding: .75rem 1rem; }
+}
