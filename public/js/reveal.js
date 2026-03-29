@@ -1,18 +1,28 @@
-/**
- * reveal.js
- * Scroll-triggered fade-in via IntersectionObserver
- */
-(function () {
-  'use strict';
+/* Scroll reveal ────────────────────────────────────────────── */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        observer.unobserve(entry.target);
+/* Mobile hover via scroll ─────────────────────────────────── */
+if('ontouchstart' in window){
+  let activeDC=null,activeEV=null;
+  const mobIO=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const el=e.target;
+      if(el.classList.contains('dc')){
+        if(activeDC&&activeDC!==el)activeDC.classList.remove('active');
+        el.classList.add('active');activeDC=el;
+      } else {
+        if(activeEV&&activeEV!==el)activeEV.classList.remove('active');
+        el.classList.add('active');activeEV=el;
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -44px 0px' });
+  },{rootMargin:'-45% 0px -45% 0px'});
+  document.querySelectorAll('.ev-item,.dc').forEach(el=>mobIO.observe(el));
+}
 
-  document.querySelectorAll('.rv').forEach(el => observer.observe(el));
-})();
+/* Lazy fade-in ────────────────────────────────────────────── */
+document.querySelectorAll('.lazy-img').forEach(img=>{
+  if(img.complete){img.classList.add('loaded');}
+  else{img.addEventListener('load',()=>img.classList.add('loaded'),{once:true});}
+});

@@ -1,0 +1,208 @@
+<!-- DRINKS & FOOD ───────────────────────────────────────────── -->
+<section class="s drinks" id="drinks">
+  <div class="w">
+    <div class="drinks-head">
+      <div class="rv">
+        <span class="etiq">Drinks &amp; Food</span>
+        <h2 class="h2">Signature<br/><em>Cocktails</em></h2>
+        <div class="linie"></div>
+      </div>
+      <div class="rv d2">
+        <p class="lead">Jeder Cocktail ein Kunstwerk. Frische Zutaten, Premium-Spirituosen und der Mut zur Kreativität.</p>
+      </div>
+    </div>
+
+    <div class="card-g">
+      <div class="dc rv">
+        <span class="n">01</span>
+        <div class="dc-top"><div class="dc-name">Medusa's Kiss</div><div class="dc-price">CHF 16.–</div></div>
+        <p class="dc-desc">Passionsfrucht, Hendricks Gin, frische Limette, Rosmarin. Unwiderstehlich wie der Blick der Medusa.</p>
+        <span class="dc-tag">Signature</span>
+      </div>
+
+      <div class="dc rv d1">
+        <span class="n">02</span>
+        <div class="dc-top"><div class="dc-name">Serpent's Garden</div><div class="dc-price">CHF 15.–</div></div>
+        <p class="dc-desc">Elderflower, Gurke, Minze, Prosecco. Leicht, frisch, verführerisch.</p>
+        <span class="dc-tag">Leicht</span>
+      </div>
+
+      <div class="dc rv d2">
+        <span class="n">03</span>
+        <div class="dc-top"><div class="dc-name">Gorgon's Flame</div><div class="dc-price">CHF 17.–</div></div>
+        <p class="dc-desc">Mezcal, Chili-Infusion, Mango, Agavensirup. Für Mutige mit Feuer im Blut.</p>
+        <span class="dc-tag">Scharf &amp; Rauchig</span>
+      </div>
+
+      <div class="dc rv d1">
+        <span class="n">04</span>
+        <div class="dc-top"><div class="dc-name">Perseus' Redemption</div><div class="dc-price">CHF 16.–</div></div>
+        <p class="dc-desc">Aged Rum, Cassis, Vanilleextrakt. Tief, komplex, unwiderstehlich warm.</p>
+        <span class="dc-tag">Klassisch</span>
+      </div>
+
+      <div class="dc rv d2">
+        <span class="n">05</span>
+        <div class="dc-top"><div class="dc-name">Golden Athena</div><div class="dc-price">CHF 22.–</div></div>
+        <p class="dc-desc">Champagner, Blattgold, Lychee Eau de Vie, weisser Pfirsich. Elegant &amp; festlich.</p>
+        <span class="dc-tag">Premium</span>
+      </div>
+
+      <div class="dc rv d3">
+        <span class="n">06</span>
+        <div class="dc-top"><div class="dc-name">Poseidon's Depth</div><div class="dc-price">CHF 15.–</div></div>
+        <p class="dc-desc">Blauer Curaçao, Coconut Rum, Ananas. Tropisch und tief wie das Mittelmeer.</p>
+        <span class="dc-tag">Tropisch</span>
+      </div>
+    </div>
+
+    <div class="tc" style="margin-top:2.5rem">
+      <button type="button" class="btn btn-o" id="openMenu" onclick="document.getElementById('menuModal').classList.add('open');document.body.style.overflow='hidden';">Vollständige Karte ansehen</button>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- GALERIE OVERLAY ────────────────────────────────────────── -->
+<div class="gal-ov" id="galOv">
+  <button class="gal-ov-close" id="galOvClose" aria-label="Schliessen">&times;</button>
+  <div class="gal-ov-inner">
+    <div class="gal-ov-head">
+      <span class="etiq">Medusa Bar</span>
+      <h2 class="h2">Alle <em>Bilder</em></h2>
+      <div class="linie linie-c"></div>
+    </div>
+    <div class="gal-ov-grid" id="galOvGrid"></div>
+  </div>
+</div>
+
+<!-- LIGHTBOX ───────────────────────────────────────────────── -->
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbClose" aria-label="Schliessen">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Zurück">&#8249;</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Weiter">&#8250;</button>
+  <img id="lbImg" src="" alt=""/>
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<!-- SPEISEKARTE MODAL ──────────────────────────────────────── -->
+<div class="menu-modal" id="menuModal">
+  <div class="menu-modal-inner">
+    <button class="menu-close" id="closeMenu" aria-label="Schliessen">&times;</button>
+
+    <div class="menu-header">
+      <span class="etiq">Medusa Bar</span>
+      <h2 class="h2">Unsere<br/><em>Speisekarte</em></h2>
+      <div class="linie linie-c"></div>
+    </div>
+
+    <!-- SIGNATURE COCKTAILS -->
+    <div class="menu-cat">
+      <h3 class="menu-cat-title">Signature Cocktails</h3>
+      <div class="menu-items">
+        <div class="mi"><div class="mi-top"><span class="mi-name">Medusa's Kiss</span><span class="mi-dots"></span><span class="mi-price">CHF 16.–</span></div><p class="mi-desc">Passionsfrucht, Hendricks Gin, frische Limette, Rosmarin</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Serpent's Garden</span><span class="mi-dots"></span><span class="mi-price">CHF 15.–</span></div><p class="mi-desc">Elderflower, Gurke, Minze, Prosecco</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Gorgon's Flame</span><span class="mi-dots"></span><span class="mi-price">CHF 17.–</span></div><p class="mi-desc">Mezcal, Chili-Infusion, Mango, Agavensirup</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Perseus' Redemption</span><span class="mi-dots"></span><span class="mi-price">CHF 16.–</span></div><p class="mi-desc">Aged Rum, Cassis, Vanilleextrakt</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Golden Athena</span><span class="mi-dots"></span><span class="mi-price">CHF 22.–</span></div><p class="mi-desc">Champagner, Blattgold, Lychee Eau de Vie, weisser Pfirsich</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Poseidon's Depth</span><span class="mi-dots"></span><span class="mi-price">CHF 15.–</span></div><p class="mi-desc">Blauer Curaçao, Coconut Rum, Ananas</p></div>
+      </div>
+    </div>
+
+    <!-- CLASSIC COCKTAILS -->
+    <div class="menu-cat">
+      <h3 class="menu-cat-title">Classic Cocktails</h3>
+      <div class="menu-items">
+        <div class="mi"><div class="mi-top"><span class="mi-name">Old Fashioned</span><span class="mi-dots"></span><span class="mi-price">CHF 15.–</span></div><p class="mi-desc">Bourbon, Angostura, Zucker, Orangenzeste</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Negroni</span><span class="mi-dots"></span><span class="mi-price">CHF 14.–</span></div><p class="mi-desc">Gin, Campari, Vermouth Rosso</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Espresso Martini</span><span class="mi-dots"></span><span class="mi-price">CHF 16.–</span></div><p class="mi-desc">Vodka, Kaffeelikör, frischer Espresso</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Whiskey Sour</span><span class="mi-dots"></span><span class="mi-price">CHF 15.–</span></div><p class="mi-desc">Bourbon, Zitronensaft, Zuckersirup, Eiweiss</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Moscow Mule</span><span class="mi-dots"></span><span class="mi-price">CHF 14.–</span></div><p class="mi-desc">Vodka, Ginger Beer, Limette</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Mojito</span><span class="mi-dots"></span><span class="mi-price">CHF 14.–</span></div><p class="mi-desc">Weisser Rum, Limette, Minze, Soda</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Aperol Spritz</span><span class="mi-dots"></span><span class="mi-price">CHF 13.–</span></div><p class="mi-desc">Aperol, Prosecco, Soda</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Daiquiri</span><span class="mi-dots"></span><span class="mi-price">CHF 14.–</span></div><p class="mi-desc">Weisser Rum, Limettensaft, Zuckersirup</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Margarita</span><span class="mi-dots"></span><span class="mi-price">CHF 15.–</span></div><p class="mi-desc">Tequila, Triple Sec, Limettensaft, Salzrand</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Mai Tai</span><span class="mi-dots"></span><span class="mi-price">CHF 16.–</span></div><p class="mi-desc">Dark Rum, Orgeat, Curaçao, Limette</p></div>
+      </div>
+    </div>
+
+    <!-- LONG DRINKS -->
+    <div class="menu-cat">
+      <h3 class="menu-cat-title">Long Drinks</h3>
+      <div class="menu-items">
+        <div class="mi"><div class="mi-top"><span class="mi-name">Gin Tonic (Premium)</span><span class="mi-dots"></span><span class="mi-price">CHF 15.–</span></div><p class="mi-desc">Hendrick's / Monkey 47 / Tanqueray, Fever-Tree Tonic</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Vodka Soda</span><span class="mi-dots"></span><span class="mi-price">CHF 13.–</span></div><p class="mi-desc">Grey Goose, Soda, Limette</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Rum Cola</span><span class="mi-dots"></span><span class="mi-price">CHF 13.–</span></div><p class="mi-desc">Havana Club, Cola, Limette</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Whiskey Ginger</span><span class="mi-dots"></span><span class="mi-price">CHF 14.–</span></div><p class="mi-desc">Jack Daniel's, Ginger Ale, Limette</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Dark &amp; Stormy</span><span class="mi-dots"></span><span class="mi-price">CHF 14.–</span></div><p class="mi-desc">Gosling's Black Seal, Ginger Beer, Limette</p></div>
+      </div>
+    </div>
+
+    <!-- SHOTS -->
+    <div class="menu-cat">
+      <h3 class="menu-cat-title">Shots</h3>
+      <div class="menu-items">
+        <div class="mi"><div class="mi-top"><span class="mi-name">Medusa's Venom</span><span class="mi-dots"></span><span class="mi-price">CHF 8.–</span></div><p class="mi-desc">Tequila, Tabasco, Limette — Hausspezialität</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Jägermeister</span><span class="mi-dots"></span><span class="mi-price">CHF 7.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Tequila Gold</span><span class="mi-dots"></span><span class="mi-price">CHF 8.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Sambuca</span><span class="mi-dots"></span><span class="mi-price">CHF 7.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">B-52</span><span class="mi-dots"></span><span class="mi-price">CHF 9.–</span></div><p class="mi-desc">Kahlúa, Baileys, Grand Marnier — layered</p></div>
+      </div>
+    </div>
+
+    <!-- WEINE & CHAMPAGNER -->
+    <div class="menu-cat">
+      <h3 class="menu-cat-title">Weine &amp; Champagner</h3>
+      <div class="menu-items">
+        <div class="mi"><div class="mi-top"><span class="mi-name">Prosecco (Glas)</span><span class="mi-dots"></span><span class="mi-price">CHF 9.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Prosecco (Flasche)</span><span class="mi-dots"></span><span class="mi-price">CHF 45.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Weisswein (Glas, 1.5 dl)</span><span class="mi-dots"></span><span class="mi-price">CHF 9.–</span></div><p class="mi-desc">Schweizer Chasselas oder Sauvignon Blanc</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Rotwein (Glas, 1.5 dl)</span><span class="mi-dots"></span><span class="mi-price">CHF 10.–</span></div><p class="mi-desc">Pinot Noir oder Merlot del Ticino</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Champagner Moët &amp; Chandon</span><span class="mi-dots"></span><span class="mi-price">CHF 120.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Dom Pérignon</span><span class="mi-dots"></span><span class="mi-price">CHF 320.–</span></div></div>
+      </div>
+    </div>
+
+    <!-- BIER -->
+    <div class="menu-cat">
+      <h3 class="menu-cat-title">Bier</h3>
+      <div class="menu-items">
+        <div class="mi"><div class="mi-top"><span class="mi-name">Feldschlösschen (3 dl)</span><span class="mi-dots"></span><span class="mi-price">CHF 7.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Chopfab Pale Ale (3.3 dl)</span><span class="mi-dots"></span><span class="mi-price">CHF 8.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Corona Extra (3.3 dl)</span><span class="mi-dots"></span><span class="mi-price">CHF 9.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Clausthaler alkoholfrei (3.3 dl)</span><span class="mi-dots"></span><span class="mi-price">CHF 7.–</span></div></div>
+      </div>
+    </div>
+
+    <!-- ALKOHOLFREI -->
+    <div class="menu-cat">
+      <h3 class="menu-cat-title">Alkoholfreie Drinks</h3>
+      <div class="menu-items">
+        <div class="mi"><div class="mi-top"><span class="mi-name">Athena's Shield (Mocktail)</span><span class="mi-dots"></span><span class="mi-price">CHF 10.–</span></div><p class="mi-desc">Passionsfrucht, Limette, Ingwer, Soda</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Virgin Mojito</span><span class="mi-dots"></span><span class="mi-price">CHF 9.–</span></div><p class="mi-desc">Limette, Minze, Rohrzucker, Soda</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Mineral (3 dl / 5 dl)</span><span class="mi-dots"></span><span class="mi-price">CHF 5.– / 7.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Coca-Cola / Zero</span><span class="mi-dots"></span><span class="mi-price">CHF 6.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Red Bull</span><span class="mi-dots"></span><span class="mi-price">CHF 7.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Rivella rot / blau</span><span class="mi-dots"></span><span class="mi-price">CHF 6.–</span></div></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Espresso / Cappuccino</span><span class="mi-dots"></span><span class="mi-price">CHF 5.– / 6.–</span></div></div>
+      </div>
+    </div>
+
+    <!-- SNACKS & FOOD -->
+    <div class="menu-cat">
+      <h3 class="menu-cat-title">Snacks &amp; Food</h3>
+      <div class="menu-items">
+        <div class="mi"><div class="mi-top"><span class="mi-name">Mezze Platte</span><span class="mi-dots"></span><span class="mi-price">CHF 24.–</span></div><p class="mi-desc">Hummus, Babaganoush, Oliven, Fladenbrot, mariniertes Gemüse</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Nachos Grande</span><span class="mi-dots"></span><span class="mi-price">CHF 18.–</span></div><p class="mi-desc">Cheddar, Jalapeños, Sour Cream, Guacamole, Salsa</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Truffle Fries</span><span class="mi-dots"></span><span class="mi-price">CHF 14.–</span></div><p class="mi-desc">Pommes mit Trüffelöl, Parmesan, Schnittlauch</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Smoked Salmon Bruschetta</span><span class="mi-dots"></span><span class="mi-price">CHF 16.–</span></div><p class="mi-desc">Räucherlachs, Frischkäse, Kapern, Dill auf geröstetem Brot</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Käse- &amp; Charcuterie-Board</span><span class="mi-dots"></span><span class="mi-price">CHF 32.–</span></div><p class="mi-desc">Schweizer Käse, Salami, Prosciutto, Feigensenf, Trauben, Nüsse</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Edamame</span><span class="mi-dots"></span><span class="mi-price">CHF 9.–</span></div><p class="mi-desc">Mit Meersalz und Sesamöl</p></div>
+        <div class="mi"><div class="mi-top"><span class="mi-name">Gemischte Nüsse</span><span class="mi-dots"></span><span class="mi-price">CHF 8.–</span></div><p class="mi-desc">Geröstete Premium-Nüsse mit Rosmarin</p></div>
+      </div>
+    </div>
+
+    <p class="menu-footer-note">Alle Preise in CHF inkl. MwSt. Allergene &amp; Unverträglichkeiten bitte beim Personal melden.</p>
+  </div>
+</div>

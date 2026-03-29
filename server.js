@@ -8,7 +8,7 @@ const app  = express();
 const PORT = process.env.PORT || 3000;
 
 /* ── Static assets ─────────────────────────────────────────── */
-app.use('/assets', express.static(path.join(__dirname, 'public/assets')));
+app.use(express.static(path.join(__dirname)));
 app.use('/css',    express.static(path.join(__dirname, 'public/css')));
 app.use('/js',     express.static(path.join(__dirname, 'public/js')));
 
@@ -39,7 +39,7 @@ function buildPage(components, title = 'Medusa Bar — Schindellegi') {
 <html lang="de">
 <head>
   <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
   <title>${title}</title>
   <meta name="description" content="Medusa Bar · Cocktails · Fumoir · Events · Schindellegi"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -67,14 +67,7 @@ app.get('/', (req, res) => {
   res.send(page);
 });
 
-// Admin (placeholder — füge hier später deine Admin-Komponenten hinzu)
-app.get('/admin', (req, res) => {
-  const page = buildPage(['admin-placeholder'], 'Medusa Bar — Admin');
-  res.send(page);
-});
-
 /* ── Start ─────────────────────────────────────────────────── */
 app.listen(PORT, () => {
-  console.log(`\n  Medusa Bar  →  http://localhost:${PORT}`);
-  console.log(`  Admin       →  http://localhost:${PORT}/admin\n`);
+  console.log(`\n  Medusa Bar  →  http://localhost:${PORT}\n`);
 });

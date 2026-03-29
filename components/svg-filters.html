@@ -1,0 +1,20 @@
+<!-- SVG filter: animiertes Schlangenhaar-Displacement -->
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <!-- Kopf Links -->
+    <filter id="hair" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence id="T" type="fractalNoise" baseFrequency="0.010 0.007" numOctaves="4" seed="3" result="n"/>
+      <feDisplacementMap id="D" in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- Kopf Rechts – anderer seed für unabhängige Bewegung -->
+    <filter id="hair2" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+      <feTurbulence id="T2" type="fractalNoise" baseFrequency="0.010 0.007" numOctaves="4" seed="7" result="n"/>
+      <feDisplacementMap id="D2" in="SourceGraphic" in2="n" scale="8" xChannelSelector="G" yChannelSelector="R"/>
+    </filter>
+    <!-- Nav / Footer klein -->
+    <filter id="hair-sm" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence id="Tsm" type="fractalNoise" baseFrequency="0.010 0.007" numOctaves="4" seed="3" result="n"/>
+      <feDisplacementMap id="Dsm" in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>

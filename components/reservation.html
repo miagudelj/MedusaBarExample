@@ -1,0 +1,35 @@
+<!-- RESERVATION ─────────────────────────────────────────────── -->
+<section class="s reservation" id="reservation">
+  <div class="wsm">
+    <div class="rv">
+      <span class="etiq">Reservation</span>
+      <h2 class="h2">Dein Abend<br/>beginnt <em>hier</em></h2>
+      <div class="linie linie-c"></div>
+      <p class="lead" style="margin:0 auto">Reserviere deinen Tisch und erlebe einen unvergesslichen Abend bei uns.</p>
+    </div>
+
+    <form class="res-form rv d2" id="resForm" novalidate>
+      <div class="fr">
+        <div class="fg"><label class="fl" for="rVN">Vorname *</label><input class="fi" type="text" id="rVN" placeholder="Max" autocomplete="given-name" required/></div>
+        <div class="fg"><label class="fl" for="rNN">Nachname *</label><input class="fi" type="text" id="rNN" placeholder="Mustermann" autocomplete="family-name" required/></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label class="fl" for="rE">E-Mail *</label><input class="fi" type="email" id="rE" placeholder="name@example.ch" autocomplete="email" required/></div>
+        <div class="fg"><label class="fl" for="rTel">Telefon *</label><input class="fi" type="tel" id="rTel" placeholder="+41 79 123 45 67" autocomplete="tel" required/></div>
+      </div>
+      <div class="fr">
+        <div class="fg"><label class="fl" for="rG">Anzahl Personen *</label><input class="fi" type="number" id="rG" min="1" placeholder="z.B. 4" required/></div>
+        <div class="fg"><label class="fl" for="rD">Datum *</label><input class="fi" type="date" id="rD" required/></div>
+      </div>
+      <div class="fg"><label class="fl" for="rT">Uhrzeit *</label>
+        <select class="fi" id="rT" required><option>20:00</option><option>21:00</option><option>22:00</option><option>23:00</option></select>
+      </div>
+      <div class="fg"><label class="fl" for="rM">Nachricht *</label>
+        <textarea class="fi" id="rM" placeholder="Geburtstag, Fumoir, besondere Wünsche…" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-r btn-w" id="resBtn">Anfrage senden</button>
+    </form>
+  </div>
+</section>
+
+<div class="sep"></div>
