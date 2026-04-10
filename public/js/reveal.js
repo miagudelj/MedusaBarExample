@@ -1,3 +1,16 @@
+/* Bei Seitenlade nach oben scrollen ───────────────────────── */
+if(history.scrollRestoration)history.scrollRestoration='manual';
+window.scrollTo(0,0);
+
+/* Loader ausblenden wenn Seite komplett geladen ───────────── */
+const loader=document.getElementById('loader');
+function hideLoader(){
+  document.documentElement.classList.remove('loading');
+  if(loader){loader.classList.add('hide');setTimeout(()=>loader.remove(),500);}
+}
+if(document.readyState==='complete')hideLoader();
+else window.addEventListener('load',hideLoader);
+
 /* Scroll reveal ────────────────────────────────────────────── */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));

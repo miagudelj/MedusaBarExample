@@ -15,7 +15,19 @@
       </div>
       <div class="fr">
         <div class="fg"><label class="fl" for="rE">E-Mail *</label><input class="fi" type="email" id="rE" placeholder="name@example.ch" autocomplete="email" required/></div>
-        <div class="fg"><label class="fl" for="rTel">Telefon *</label><input class="fi" type="tel" id="rTel" placeholder="+41 79 123 45 67" autocomplete="tel" required/></div>
+        <div class="fg"><label class="fl" for="rTel">Telefon *</label>
+          <div style="display:flex;gap:.4rem">
+            <select class="fi" id="rCC" style="width:90px;flex-shrink:0;padding-left:.5rem;padding-right:.2rem">
+              <option value="+41">+41</option>
+              <option value="+49">+49</option>
+              <option value="+43">+43</option>
+              <option value="+39">+39</option>
+              <option value="+33">+33</option>
+              <option value="+44">+44</option>
+            </select>
+            <input class="fi" type="tel" id="rTel" placeholder="79 123 45 67" autocomplete="tel" required/>
+          </div>
+        </div>
       </div>
       <div class="fr">
         <div class="fg"><label class="fl" for="rG">Anzahl Personen *</label><input class="fi" type="number" id="rG" min="1" placeholder="z.B. 4" required/></div>

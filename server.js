@@ -1,16 +1,22 @@
 'use strict';
 
-const express = require('express');
-const fs      = require('fs');
-const path    = require('path');
+const express     = require('express');
+const compression = require('compression');
+const fs          = require('fs');
+const path        = require('path');
 
 const app  = express();
 const PORT = process.env.PORT || 3000;
 
-/* ── Static assets ─────────────────────────────────────────── */
-app.use(express.static(path.join(__dirname)));
-app.use('/css',    express.static(path.join(__dirname, 'public/css')));
-app.use('/js',     express.static(path.join(__dirname, 'public/js')));
+/* ── Gzip compression ─────────────────────────────────────── */
+app.use(compression());
+
+/* ── Static assets mit Cache-Header ───────────────────────── */
+const cacheOpts = { maxAge: '7d', immutable: true };
+app.use('/gallery', express.static(path.join(__dirname, 'gallery'), cacheOpts));
+app.use('/css',     express.static(path.join(__dirname, 'public/css'), cacheOpts));
+app.use('/js',      express.static(path.join(__dirname, 'public/js'), cacheOpts));
+app.use(express.static(path.join(__dirname), { maxAge: '1d' }));
 
 /* ── Template engine (simple file-include) ─────────────────── */
 function readComponent(name) {
@@ -25,18 +31,21 @@ function buildPage(components, title = 'Medusa Bar — Schindellegi') {
   ];
   const jsFiles = ['animation', 'nav', 'reveal', 'form'];
 
-  const cssLinks = cssFiles.map(f =>
-    `  <link rel="stylesheet" href="/css/${f}.css"/>`
-  ).join('\n');
+  /* Inline alles — 1 Request statt 11 */
+  const cssInline = cssFiles.map(f => {
+    const p = path.join(__dirname, 'public/css', f + '.css');
+    return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+  }).join('\n');
 
-  const jsScripts = jsFiles.map(f =>
-    `  <script src="/js/${f}.js" defer></script>`
-  ).join('\n');
+  const jsInline = jsFiles.map(f => {
+    const p = path.join(__dirname, 'public/js', f + '.js');
+    return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : '';
+  }).join('\n');
 
   const body = components.map(c => readComponent(c)).join('\n');
 
   return `<!DOCTYPE html>
-<html lang="de">
+<html lang="de" class="loading">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
@@ -68,8 +77,19 @@ function buildPage(components, title = 'Medusa Bar — Schindellegi') {
 
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&display=swap" onload="this.rel='stylesheet'"/>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet"/></noscript>
   <link rel="icon" href="/favicon.ico" type="image/x-icon"/>
+  <style>
+    html,body{background:#0a0305;color:#f0e4d8;margin:0}
+    html.loading{overflow:hidden}
+    #loader{position:fixed;inset:0;z-index:99999;background:#0a0305;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;transition:opacity .4s}
+    #loader.hide{opacity:0;pointer-events:none}
+    #loader svg{width:48px;height:48px;animation:spin 1.2s linear infinite}
+    #loader span{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.1rem;font-style:italic;color:#c9a84c;letter-spacing:.1em}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+
   <!-- Structured Data (Google Rich Results) -->
   <script type="application/ld+json">
   {
@@ -111,26 +131,30 @@ function buildPage(components, title = 'Medusa Bar — Schindellegi') {
   }
   </script>
 
-${cssLinks}
-${jsScripts}
+  <style>${cssInline}</style>
 </head>
 <body>
+<div id="loader">
+  <svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="none" stroke="#c9a84c" stroke-width="2" stroke-dasharray="80 40" stroke-linecap="round"/></svg>
+  <span>Medusa Bar</span>
+</div>
 ${readComponent('svg-filters')}
 ${body}
+<script>${jsInline}</script>
 </body>
 </html>`;
 }
 
-/* ── Routes ────────────────────────────────────────────────── */
+/* ── Komponenten-Liste ─────────────────────────────────────── */
+const components = [
+  'nav', 'hero', 'about', 'drinks',
+  'events', 'gallery', 'reservation',
+  'contact', 'footer'
+];
 
-// Public website
+/* ── Routes ────────────────────────────────────────────────── */
 app.get('/', (req, res) => {
-  const page = buildPage([
-    'nav', 'hero', 'about', 'drinks',
-    'events', 'gallery', 'reservation',
-    'contact', 'footer'
-  ]);
-  res.send(page);
+  res.send(buildPage(components));
 });
 
 /* ── Start ─────────────────────────────────────────────────── */

@@ -1,11 +1,35 @@
-/* Nav solid on scroll ──────────────────────────────────────── */
+/* Elemente ─────────────────────────────────────────────────── */
 const nav=document.getElementById('nav');
-window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+const brgr=document.getElementById('brgr'), nm=document.getElementById('nm');
+
+/* Nav solid on scroll ──────────────────────────────────────── */
+let ticking=false;
+window.addEventListener('scroll',()=>{
+  if(!ticking){
+    requestAnimationFrame(()=>{
+      const solid=scrollY>40;
+      nav.classList.toggle('solid',solid);
+      nm.style.background=solid?'#0a0305':'';
+      ticking=false;
+    });
+    ticking=true;
+  }
+},{passive:true});
 
 /* Burger ───────────────────────────────────────────────────── */
-const brgr=document.getElementById('brgr'), nm=document.getElementById('nm');
-brgr.addEventListener('click',()=>nm.classList.toggle('open'));
-nm.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nm.classList.remove('open')));
+function toggleMenu(){
+  const open=nm.classList.toggle('open');
+  brgr.classList.toggle('active',open);
+  document.body.style.overflow=open?'hidden':'';
+}
+function closeMenu(){
+  nm.classList.remove('open');
+  brgr.classList.remove('active');
+  document.body.style.overflow='';
+}
+
+brgr.addEventListener('click',toggleMenu);
+nm.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
 
 /* Active nav link ──────────────────────────────────────────── */
 const sio=new IntersectionObserver(es=>es.forEach(e=>{
